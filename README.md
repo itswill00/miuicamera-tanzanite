@@ -24,6 +24,7 @@ the MIUI framework classes it needs, the system_ext JNI libraries, configs and p
 | Post-capture UI (shutter unlock) | ✅ shutter stays usable; no `snapshotInProgress` lock |
 | Auto night mode | ✅ disabled by default (ASD night bit cleared) |
 | Camera icon | ✅ round (circular icon PNGs) |
+| Rapid burst | ✅ capped at 3 in-flight shots to avoid the HAL timeout |
 | MFNR / Super Night | ⚠️ slow if you manually select Night mode |
 
 ## How it works (short version)
@@ -77,7 +78,7 @@ docs/                       porting notes and dependency analysis
 ## Credits
 
 - Port author: **itswill00**
-- Co-author: **deepseek-ai**
+- Co-author: **Claude**
 - Reference ports studied: `spundone/houji-miuicamera-port`, `Gtajisan/packages_apps_MiuiCamera`
 - Stock dump source: `naifi1954/redmi_tanzanite_dump` (branch matches `OS2.0.214.0.VOGEUXM`)
 

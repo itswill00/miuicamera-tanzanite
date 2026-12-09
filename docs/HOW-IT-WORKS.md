@@ -88,6 +88,11 @@ is present, but the offline reprocessing callback can still take seconds.
 The spinner may still be visible, but the shutter accepts the next shot and the UI is not
 locked.
 
+The `MiCamera2ShotQueue` is unbounded, so very fast tapping can queue more frames than the
+MTK HAL can drain, producing `capture timeout` and a 10 s `resetShotQueue` freeze. The port
+caps the queue at **3 in-flight shots**: further taps are dropped instead of queued, so the
+UI never has to wait for the full timeout.
+
 ## 7. Square launcher icon
 
 The stock APK only ships legacy launcher PNGs (`mipmap/f9l`: `res/O9k.png`,
