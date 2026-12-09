@@ -110,12 +110,11 @@ reports 1920x1080@60), but the stock app only listed 720p30/1080p30 because the 
 The port:
 
 - injects the `0x63c` quality code (1080p60) into the video-quality list,
-- makes `getComponentValue` / `getDefaultValue` for video mode return 1080p60.
+- keeps video at 1080p30 by default so the camera is not locked.
 
-Verified output: `1920x1080, r_frame_rate=60/1`.
-
-The in-app 30/60 frame-rate toggle is not fully wired on this port; the build defaults
-to 60fps. A 30fps variant can be produced by removing the forced 60fps default.
+Forced 1080p60 has been verified (`1920x1080, r_frame_rate=60/1`), but the in-app 30/60
+frame-rate toggle is still WIP on this port, so the stable release keeps 1080p30 default
+with a 1080p60 entry present.
 
 ## Notes
 

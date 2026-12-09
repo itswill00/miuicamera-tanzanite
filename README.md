@@ -19,7 +19,7 @@ the MIUI framework classes it needs, the system_ext JNI libraries, configs and p
 | --- | --- |
 | App installs and launches | ✅ working |
 | Preview | ✅ working |
-| Video recording | ✅ 1080p60 (60fps default) |
+| Video recording | ✅ 1080p30 default (1080p60 entry; toggle WIP) |
 | **Photo capture (saved to Gallery)** | ✅ working |
 | Post-capture UI (shutter unlock) | ✅ shutter stays usable; no `snapshotInProgress` lock |
 | Auto night mode | ✅ disabled by default (ASD night bit cleared) |
@@ -27,9 +27,9 @@ the MIUI framework classes it needs, the system_ext JNI libraries, configs and p
 | Rapid burst | ✅ capped at 3 in-flight shots to avoid the HAL timeout |
 | MFNR / Super Night | ⚠️ slow if you manually select Night mode |
 
-> **Video note:** the build defaults to **1080p60**. The in-app 30/60 frame-rate toggle
-> is not fully wired on this port yet; a 30fps build can be produced by removing the
-> 60fps default.
+> **Video note:** the build defaults to **1080p30** and also lists a **1080p60** entry.
+> The in-app 30/60 frame-rate toggle is not fully wired on this port yet; 60fps
+> selection is still WIP.
 
 ## How it works (short version)
 

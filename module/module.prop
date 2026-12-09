@@ -3,4 +3,4 @@ name=MiuiCamera (tanzanite AOSP Port)
 version=v1.1
 versionCode=11
 author=itswill00
-description=HyperOS 2.0.214.0 MiuiCamera 6.1.000590.1 (com.android.camera) + MIUI Gallery for Redmi Note 14 4G (tanzanite / MT6789). 1080p60 video, auto night off, non-blocking shutter, bounded burst queue, round icon. Requires KernelSU + Magic Mount.
+description=HyperOS 2.0.214.0 MiuiCamera 6.1.000590.1 (com.android.camera) + MIUI Gallery for Redmi Note 14 4G (tanzanite / MT6789). Video 1080p30 default with a 1080p60 entry (30/60 toggle still WIP), auto night off, non-blocking shutter, bounded burst queue, round icon. Requires KernelSU + Magic Mount.
