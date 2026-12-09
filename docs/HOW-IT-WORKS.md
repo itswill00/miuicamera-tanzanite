@@ -101,6 +101,22 @@ those three PNGs with alpha-masked circular versions; the APK is then re-signed 
 An RRO overlay was prototyped too, but the ROM's `idmap2d` refused a user overlay for a
 system package (`STATE_NO_IDMAP`), so the icon is baked into the APK instead.
 
+## 8. 1080p60 video
+
+The device supports 1080p60 (`com.mediatek.streamingfeature.availableHfpsMaxResolutions`
+reports 1920x1080@60), but the stock app only listed 720p30/1080p30 because the vendor
+"video quality" capability tag is missing on AOSP.
+
+The port:
+
+- injects the `0x63c` quality code (1080p60) into the video-quality list,
+- makes `getComponentValue` / `getDefaultValue` for video mode return 1080p60.
+
+Verified output: `1920x1080, r_frame_rate=60/1`.
+
+The in-app 30/60 frame-rate toggle is not fully wired on this port; the build defaults
+to 60fps. A 30fps variant can be produced by removing the forced 60fps default.
+
 ## Notes
 
 - KernelSU's default per-app profile unmounts module files for the camera process, so the
