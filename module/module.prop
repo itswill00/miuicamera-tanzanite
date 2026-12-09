@@ -1,6 +1,6 @@
 id=miuicamera_tanzanite
 name=MiuiCamera (tanzanite AOSP Port)
-version=v0.1
-versionCode=1
+version=v0.9
+versionCode=9
 author=itswill00
-description=HyperOS 2.0.214.0 MiuiCamera 6.1.000590.1 (com.android.camera) ported to AOSP for Redmi Note 14 4G (tanzanite / MT6789). Requires KernelSU + Magic Mount. Based on the stock HyperOS dump for tanzanite.
+description=HyperOS 2.0.214.0 MiuiCamera 6.1.000590.1 (com.android.camera) + MIUI Gallery ported to AOSP for Redmi Note 14 4G (tanzanite / MT6789). Auto night mode is off by default, the shutter UI no longer locks during post-processing, and the camera icon is round. Requires KernelSU + Magic Mount.
