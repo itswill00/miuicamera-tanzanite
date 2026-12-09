@@ -61,22 +61,40 @@ MTK/MIUI vendor libs). MACD: provide only the missing symbol.
 (`shim/shim.c`) that defines the missing symbol. `patchelf --add-needed libguifix.so` is
 applied to `libcamera_algoup_jni.xiaomi.so` so the shim is loaded before it.
 
-## 5. ArcSoft MFNR aborts the camera HAL on capture
+## 5. Super Night / MFNR makes capture slow
 
-Pressing the shutter aborted `camerahalserver` (`SIGABRT`) inside
-`libanc_mfnr.so` (`AncMfnrProviderImpl::process`), leaving a "can't connect to the camera"
-state.
+On a dim scene the camera auto-enters Super Night, which captures several frames and runs
+them through the MTK ArcSoft/Morpho pipeline. On this AOSP port that takes 15–20 seconds
+and keeps `snapshotInProgress` set. The ANCMFNR props alone do not stop it because the
+feature is selected by the ASD night bit, not only by the request metadata.
 
-**Fix:** `vendor.debug.camera.ancmfnr.bypass=1` (and `...enable=0`). Trade-off: multi-frame
-noise reduction is off, so low-light photos are a little noisier.
+**Fix:** clear the night bit in the stock `device_features` XML:
+`camera_supported_asd` 11 → 3 (`b0:flash b1:hdr b2:motion b3:night`) and
+`camera_supported_front_asd` 10 → 2. `vendor.debug.camera.ancmfnr.*=0` is kept as a
+belt-and-braces default. Manual Night mode is still available (and still slow).
 
-## 6. Post-capture UI lock (open)
+## 6. Post-capture UI lock
 
-After a photo is saved the app stays in `snapshotInProgress` and disables the UI. The
-camera binds `com.miui.gallery` (`com.miui.gallery.action.BIND_SERVICE`), which is not
-installed, and its offline reprocessing pipeline (MiAlgo) does not signal completion.
+After a photo is saved the app stays in `snapshotInProgress` and disables the shutter/UI
+for the duration of post-processing. MIUI Gallery is bundled now, so its scanner provider
+is present, but the offline reprocessing callback can still take seconds.
 
-Tracked in the README status table. Bundling MIUI Gallery is the next step.
+**Fix:** patch three small places in the app dex:
+
+- `Camera2Module.isSnapshotInProgress()` → always `false`.
+- `FragmentBottomAction.onSnapClick()` → skip the `block snap` early return.
+- `PhotoBase.isDoingAction()` → return `false` while the camera state is snapshot (3).
+
+The spinner may still be visible, but the shutter accepts the next shot and the UI is not
+locked.
+
+## 7. Square launcher icon
+
+The stock APK only ships legacy launcher PNGs (`mipmap/f9l`: `res/O9k.png`,
+`res/fB5.png`, `res/HAL.png`), so the launcher renders a plain square. The build replaces
+those three PNGs with alpha-masked circular versions; the APK is then re-signed as usual.
+An RRO overlay was prototyped too, but the ROM's `idmap2d` refused a user overlay for a
+system package (`STATE_NO_IDMAP`), so the icon is baked into the APK instead.
 
 ## Notes
 

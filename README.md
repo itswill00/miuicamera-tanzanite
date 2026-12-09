@@ -21,8 +21,10 @@ the MIUI framework classes it needs, the system_ext JNI libraries, configs and p
 | Preview | ✅ working |
 | Video recording | ✅ working |
 | **Photo capture (saved to Gallery)** | ✅ working |
-| Post-capture UI (shutter unlock) | ⚠️ locks in `snapshotInProgress` (see docs) |
-| MFNR / offline reprocessing | ⚠️ bypassed (ArcSoft MFNR aborts on AOSP) |
+| Post-capture UI (shutter unlock) | ✅ shutter stays usable; no `snapshotInProgress` lock |
+| Auto night mode | ✅ disabled by default (ASD night bit cleared) |
+| Camera icon | ✅ round (circular icon PNGs) |
+| MFNR / Super Night | ⚠️ slow if you manually select Night mode |
 
 ## How it works (short version)
 
@@ -37,8 +39,11 @@ See [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) for the full story. Highlight
 3. MIUI's `libgui.so` / `libui.so` and the camera JNI libraries are placed in the **app's
    own lib dir**, and a tiny **shim** (`libguifix.so`) provides
    `android::BnProducerListener::onBufferDetached(int)`, a symbol removed in newer AOSP.
-4. `vendor.debug.camera.ancmfnr.bypass=1` avoids an ArcSoft MFNR abort in the MTK HAL
-   during capture.
+4. `vendor.debug.camera.ancmfnr.*=0` keeps ArcSoft MFNR off, and the stock
+   `device_features` ASD night bit is cleared (`camera_supported_asd` 11→3,
+   `camera_supported_front_asd` 10→2) so the camera does not auto-enter Super Night.
+5. The APK patches the `snapshotInProgress` / `onSnapClick` gate so the shutter remains
+   usable while a photo is being post-processed.
 
 ## Requirements
 
@@ -53,6 +58,8 @@ scripts/fetch-stock.sh      # download the matching stock dump files (APK, libs,
 scripts/build-shim.sh       # compile libguifix.so (needs clang)
 scripts/patch-algoup.sh     # add libguifix.so as DT_NEEDED to libcamera_algoup_jni (needs patchelf)
 scripts/build-apk.sh        # inject MIUI framework dex into the APK and re-sign (needs java, apksigner, a keystore)
+scripts/disable-auto-night.sh src/system/product/etc/device_features/tanzanite.xml  # clear ASD night bit
+scripts/make-round-icons.py in.apk out.apk  # optional: circular launcher icon (re-sign afterwards)
 scripts/build-module.sh     # assemble dist/miuicamera-tanzanite.zip
 ```
 
