@@ -1,0 +1,4 @@
+ro.control_privapp_permissions=log
+# Work around ArcSoft MFNR abort in MTK HAL during capture
+vendor.debug.camera.ancmfnr.bypass=1
+vendor.debug.camera.ancmfnr.enable=0
