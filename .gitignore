@@ -1,0 +1,26 @@
+# Build artifacts
+/out/
+/dist/
+*.zip
+*.apk
+*.jar
+*.dex
+*.odex
+*.vdex
+*.img
+
+# Proprietary extracts from the stock HyperOS dump (not redistributed)
+/apk/
+/gallery/
+/src/
+/dump/
+fsv_meta
+
+# Compiled shim
+/shim/*.so
+
+# Secrets
+*.jks
+*.keystore
+*.pem
+secrets.env
