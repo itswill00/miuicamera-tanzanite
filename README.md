@@ -19,7 +19,7 @@ the MIUI framework classes it needs, the system_ext JNI libraries, configs and p
 | --- | --- |
 | App installs and launches | ✅ working |
 | Preview | ✅ working |
-| Video recording | ✅ 1080p30 default (1080p60 entry; toggle WIP) |
+| Video recording | ✅ 1080p30 default (1080p60 entry; 30/60 toggle unsolved — see clues) |
 | **Photo capture (saved to Gallery)** | ✅ working |
 | Post-capture UI (shutter unlock) | ✅ shutter stays usable; no `snapshotInProgress` lock |
 | Auto night mode | ✅ disabled by default (ASD night bit cleared) |
@@ -28,8 +28,10 @@ the MIUI framework classes it needs, the system_ext JNI libraries, configs and p
 | MFNR / Super Night | ⚠️ slow if you manually select Night mode |
 
 > **Video note:** the build defaults to **1080p30** and also lists a **1080p60** entry.
-> The in-app 30/60 frame-rate toggle is not fully wired on this port yet; 60fps
-> selection is still WIP.
+> The in-app 30/60 frame-rate toggle is **not solved** on this port. It is a deliberate
+> challenge: everything known about the problem — symptoms, log tags, the layers to
+> untangle — is written down in
+> [`docs/60FPS-CLUES.md`](docs/60FPS-CLUES.md), with no ready-made patch.
 
 ## How it works (short version)
 

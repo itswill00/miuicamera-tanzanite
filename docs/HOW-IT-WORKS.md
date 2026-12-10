@@ -113,8 +113,12 @@ The port:
 - keeps video at 1080p30 by default so the camera is not locked.
 
 Forced 1080p60 has been verified (`1920x1080, r_frame_rate=60/1`), but the in-app 30/60
-frame-rate toggle is still WIP on this port, so the stable release keeps 1080p30 default
-with a 1080p60 entry present.
+frame-rate toggle is **not solved** on this port. The stable release keeps 1080p30
+default with a 1080p60 entry present.
+
+Making the toggle actually change what is recorded is left as a guided challenge: see
+[`60FPS-CLUES.md`](60FPS-CLUES.md) for the symptoms, log tags and the layers to
+untangle. No ready-made patch is provided.
 
 ## Notes
 
